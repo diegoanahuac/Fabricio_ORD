@@ -1,3 +1,4 @@
+# Excluye archivos locales y sensibles al construir la imagen Docker.
 node_modules
 npm-debug.log
 .git

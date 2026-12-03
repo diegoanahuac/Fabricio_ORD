@@ -1,4 +1,5 @@
-name: Despliegue continuo de contenedor a Azure Web App
+# Construye la imagen, la sube a ACR y actualiza la Web App en cada push a main.
+name: Deploy to Azure Web App
 
 on:
   push:
@@ -11,22 +12,22 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar codigo del repositorio
+      - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Iniciar sesion en Azure Container Registry
+      - name: Login en ACR
         uses: docker/login-action@v4
         with:
           registry: acrdiegoinfra.azurecr.io
           username: ${{ secrets.REGISTRY_USERNAME }}
           password: ${{ secrets.REGISTRY_PASSWORD }}
 
-      - name: Construir y subir imagen Docker a ACR
+      - name: Build y push a ACR
         run: |
           docker build -t acrdiegoinfra.azurecr.io/back-ordinario:${{ github.sha }} .
           docker push acrdiegoinfra.azurecr.io/back-ordinario:${{ github.sha }}
 
-      - name: Desplegar contenedor en Azure Web App
+      - name: Deploy a Web App
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'diego-infra-back'

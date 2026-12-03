@@ -1,3 +1,4 @@
+# Ignora dependencias locales y archivos sensibles en Git.
 node_modules/
 .DS_Store
 *.PublishSettings
