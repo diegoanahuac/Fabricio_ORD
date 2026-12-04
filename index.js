@@ -6,8 +6,8 @@ const PORT = process.env.PORT || 3000;
 
 app.get('/', (req, res) => {
   res.json({
-    mensaje: 'API actualizada automaticamente con GitHub Actions CI/CD - Diego Olea',
-    version: '2.0.0',
+    mensaje: 'Despliegue continuo en vivo verificado en Azure - Diego Olea',
+    version: '3.0.0',
     curso: 'Infraestructura y Cómputo en la Nube',
     hora_servidor: new Date().toISOString()
   });
